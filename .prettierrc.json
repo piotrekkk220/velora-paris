@@ -1,0 +1,18 @@
+{
+  "printWidth": 110,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "plugins": [
+    "@prettier/plugin-php"
+  ],
+  "overrides": [
+    {
+      "files": "*.php",
+      "options": {
+        "tabWidth": 4,
+        "phpVersion": "8.2",
+        "braceStyle": "1tbs"
+      }
+    }
+  ]
+}
