@@ -1,0 +1,10 @@
+node_modules/
+dist*/
+.env*
+wp-config.php
+*.sql*
+*.log
+*.zip
+.DS_Store
+uploads/
+wordpress/cichy-atelier/site/
