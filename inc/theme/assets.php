@@ -42,9 +42,6 @@ add_action(
         if (!is_front_page()) {
             return;
         }
-        if (!is_singular()) {
-            printf('<link rel="canonical" href="%s">' . "\n", esc_url(home_url('/')));
-        }
         $assets = velora_manifest();
         foreach (velora_manifest_entry()['dynamicImports'] ?? [] as $key) {
             if (

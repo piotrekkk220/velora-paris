@@ -4,13 +4,6 @@
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php if (is_front_page()): ?>
-        <meta name="description" content="An interactive fragrance concept by Zevori Studio. Explore the glass, light and composition of Essence No. 01.">
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="VÉLORA PARIS - Essence No. 01">
-        <meta property="og:description" content="An interactive fragrance concept by Zevori Studio.">
-        <meta property="og:url" content="<?php echo esc_url(home_url('/')); ?>">
-        <meta property="og:image" content="<?php echo esc_url(get_theme_file_uri('dist/velora-preview.jpg')); ?>">
-        <meta name="twitter:card" content="summary_large_image">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap">

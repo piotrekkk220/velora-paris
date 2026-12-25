@@ -26,6 +26,10 @@ Desktop framing can hide copy in a narrow viewport. The [scene configuration](sr
 | --- | --- |
 | ![Vélora Paris desktop](docs/desktop.jpg) | <img src="docs/mobile.jpg" width="220" alt="Vélora Paris mobile"> |
 
+## Technical SEO
+
+The [PHP template](template-parts/home/experience.php) renders the fragrance notes and bottle design as HTML before React loads. Disable JavaScript to check the heading structure. The [metadata module](inc/seo/metadata.php) supplies the canonical URL, social preview, WebPage schema and XML sitemap.
+
 ## Performance
 
 - [ ] Lighthouse — add a dated screenshot with the URL and device profile.

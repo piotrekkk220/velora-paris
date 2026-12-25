@@ -1,6 +1,12 @@
-<?php if (velora_manifest_entry()): ?>
-    <div id="root"></div>
-    <noscript><main><h1>VÉLORA PARIS</h1><p>Essence No. 01 · Eau de Parfum</p><p>An interactive fragrance concept by <a href="https://zevoristudio.pl/">Zevori Studio</a>.</p></main></noscript>
-<?php else: ?>
-    <main><h1>VÉLORA PARIS</h1><p>Essence No. 01 · Eau de Parfum</p></main>
-<?php endif; ?>
+<?php // React replaces this readable version when the interactive presentation loads. ?>
+<div id="root">
+    <main style="max-width: 48rem; margin: auto; padding: 6vw; line-height: 1.5">
+        <h1>Vélora Paris – Essence No. 01</h1>
+        <p>Eau de Parfum · 100 ml</p>
+        <h2>The Anatomy of Scent</h2>
+        <p>Essence No. 01 opens with bergamot. Amber forms the heart of the fragrance, with sandalwood at its base.</p>
+        <h2>The Shape of Glass</h2>
+        <p>The bottle pairs a heavy glass base and rounded edges with a fluted gold cap.</p>
+        <p>A fragrance concept by <a href="https://zevoristudio.pl/">Zevori Studio</a>.</p>
+    </main>
+</div>
