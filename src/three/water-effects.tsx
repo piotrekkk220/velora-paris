@@ -1,3 +1,4 @@
+import { drive } from './bridge';
 import { FINAL_WATER_DURATION, INTRO_RUNOFF_DURATION } from '@/config';
 import { makeWater } from './water-surface';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
@@ -111,10 +112,11 @@ export function WaterEffects({ bottle, compact }: { bottle: RefObject<Group>; co
   useFrame(({ clock, invalidate }) => {
     const body = bottle.current;
     if (!body || !water.current || !sheet.current || !spray.current || !beads.current) return;
+    if (body.userData.impactAge === undefined) return;
     const age = body.userData.impactAge as number;
     const beadAge = body.userData.beadAge as number;
     const previousBeadAge = Number(body.userData.previousBeadAge ?? -1);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = drive.reduced;
     const put = (
       mesh: InstancedMesh,
       x: number,

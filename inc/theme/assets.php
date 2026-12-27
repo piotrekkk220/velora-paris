@@ -43,14 +43,15 @@ add_action(
             return;
         }
         $assets = velora_manifest();
-        foreach (velora_manifest_entry()['dynamicImports'] ?? [] as $key) {
-            if (
-                in_array($assets[$key]['name'] ?? '', ['ExperienceCanvas', 'experience-canvas'], true) &&
-                !empty($assets[$key]['file'])
-            ) {
-                $url = get_theme_file_uri('dist/' . $assets[$key]['file']);
-                printf('<link rel="modulepreload" crossorigin href="%s">' . "\n", esc_url($url));
-            }
+        $font = $assets['src/cormorant-garamond-latin-wght-normal.woff2']['file'] ?? '';
+        if ($font) {
+            printf('<link rel="preload" as="font" type="font/woff2" crossorigin href="%s">' . "\n",
+                esc_url(get_theme_file_uri('dist/' . $font)));
+        }
+        $entry = velora_manifest_entry();
+        if (!empty($entry['file'])) {
+            printf('<link rel="modulepreload" crossorigin href="%s">' . "\n",
+                esc_url(get_theme_file_uri('dist/' . $entry['file'])));
         }
     },
     2,

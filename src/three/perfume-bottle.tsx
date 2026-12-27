@@ -19,6 +19,13 @@ import { BoxGeometry } from 'three';
 import { useLiquidMotion } from './liquid-motion';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
+function textureCanvas() {
+  // Three accepts both canvas types as texture sources.
+  return typeof document === 'undefined'
+    ? (new OffscreenCanvas(1, 1) as unknown as HTMLCanvasElement)
+    : document.createElement('canvas');
+}
+
 const BODY_W = 1.76;
 const BODY_H = 2.26;
 const BODY_D = 0.86;
@@ -30,7 +37,7 @@ const FILL_BOTTOM = 0.26;
 const FILL_HEIGHT = 1.55;
 
 function drawLabel(canvas: HTMLCanvasElement, compact: boolean) {
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   ctx.fillStyle = '#29221e';
   ctx.fillRect(0, 0, 768, 864);
   // Short, irregular fibres in the dyed stock catch light in the macro shot.
@@ -91,7 +98,7 @@ export function PerfumeBottle({
   const invalidate = useThree((state) => state.invalidate);
   const { slope, ripple, phase, recline } = useLiquidMotion(bottle);
   const assets = useMemo(() => {
-    const canvas = document.createElement('canvas');
+    const canvas = textureCanvas();
     canvas.width = 768;
     canvas.height = 864;
     drawLabel(canvas, compact);
@@ -291,18 +298,20 @@ export function PerfumeBottle({
 
   useEffect(() => {
     let active = true;
-    void document.fonts
-      .load(compact ? "600 134px 'Cormorant Garamond'" : "500 116px 'Cormorant Garamond'")
-      .then(() => {
-        if (!active) return;
-        drawLabel(assets.label.image, compact);
-        updatePaperFinish(assets.paper, assets.label.image);
-        assets.label.needsUpdate = true;
-        invalidate();
-      })
-      .catch(() => {
-        /* Keep the fallback label typeface if the font cannot load. */
-      });
+    const font = compact ? "600 134px 'Cormorant Garamond'" : "500 116px 'Cormorant Garamond'";
+    if (typeof document !== 'undefined' && !document.fonts.check(font))
+      void document.fonts
+        .load(font)
+        .then(() => {
+          if (!active) return;
+          drawLabel(assets.label.image, compact);
+          updatePaperFinish(assets.paper, assets.label.image);
+          assets.label.needsUpdate = true;
+          invalidate();
+        })
+        .catch(() => {
+          /* Keep the fallback label typeface if the font cannot load. */
+        });
     return () => {
       active = false;
       Object.values(assets).forEach((asset) => asset.dispose());
@@ -498,7 +507,7 @@ function glassPolish() {
 }
 
 function makePaperFinish(label: HTMLCanvasElement) {
-  const canvas = document.createElement('canvas');
+  const canvas = textureCanvas();
   canvas.width = 512;
   canvas.height = 576;
   const texture = new CanvasTexture(canvas);
@@ -525,7 +534,7 @@ function updatePaperFinish(texture: CanvasTexture, label: HTMLCanvasElement) {
 }
 
 function makeBrushedMetal() {
-  const canvas = document.createElement('canvas');
+  const canvas = textureCanvas();
   canvas.width = 512;
   canvas.height = 32;
   const ctx = canvas.getContext('2d')!;
@@ -541,7 +550,7 @@ function makeBrushedMetal() {
 }
 
 function makeCapMark() {
-  const canvas = document.createElement('canvas');
+  const canvas = textureCanvas();
   canvas.width = canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#b98e56';

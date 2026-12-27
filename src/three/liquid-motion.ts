@@ -1,3 +1,4 @@
+import { drive } from './bridge';
 import { useMemo, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { MathUtils, Quaternion, Vector2, Vector3, type Group } from 'three';
@@ -29,7 +30,7 @@ export function useLiquidMotion(bottle: RefObject<Group>) {
     state.recline.value = Number(group.userData.liquidRecline ?? 0);
 
     const dt = MathUtils.clamp(delta, 0.004, 0.048);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = drive.reduced;
     if (!state.initialized || reduced || delta > 0.16) {
       state.lastPosition.copy(group.position);
       state.positionSpeed.set(0, 0, 0);

@@ -1,4 +1,6 @@
 import {
+  CubeUVReflectionMapping,
+  LinearFilter,
   DataTexture,
   EquirectangularReflectionMapping,
   HalfFloatType,
@@ -7,8 +9,53 @@ import {
   Vector3,
 } from 'three';
 
+import studioUrl from './studio.bin?url';
+
+// Pre-filtered from the same studio below. RGB logarithmic bytes, delta-coded and gzipped.
+let baked: Uint16Array | undefined;
+export async function prepareStudio() {
+  if (baked || typeof DecompressionStream === 'undefined') return;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3000);
+  try {
+    const response = await fetch(studioUrl, { signal: controller.signal });
+    if (!response.ok || !response.body) return;
+    const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    if (bytes.length !== 384 * 512 * 3) return;
+    const table = Uint16Array.from({ length: 256 }, (_, i) =>
+      DataUtils.toHalfFloat((2 ** (i / 32) - 1) / 32),
+    );
+    const pixels = new Uint16Array(384 * 512 * 4);
+    let r = 0,
+      g = 0,
+      b = 0;
+    for (let i = 0, j = 0; i < bytes.length; i += 3, j += 4) {
+      r = (r + bytes[i]) & 255;
+      g = (g + bytes[i + 1]) & 255;
+      b = (b + bytes[i + 2]) & 255;
+      pixels[j] = table[r];
+      pixels[j + 1] = table[g];
+      pixels[j + 2] = table[b];
+      pixels[j + 3] = 0x3c00;
+    }
+    baked = pixels;
+  } catch {
+    // Fall back to the original procedural lighting if the asset cannot be decoded.
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 // Linear HDR radiance from a photographic studio with two stripboxes and a silk overhead.
 export function studioReflectionMap() {
+  if (baked) {
+    const map = new DataTexture(baked, 384, 512, RGBAFormat, HalfFloatType);
+    map.mapping = CubeUVReflectionMapping;
+    map.minFilter = map.magFilter = LinearFilter;
+    map.needsUpdate = true;
+    return map;
+  }
   const width = 512,
     height = 256;
   const pixels = new Uint16Array(width * height * 4);

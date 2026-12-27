@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
   base: './',
-  build: { manifest: true },
+  build: { manifest: true, sourcemap: true },
   plugins: [react()],
   resolve: {
     alias: {

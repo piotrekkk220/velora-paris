@@ -110,6 +110,7 @@ export function makeWater(compact: boolean) {
   const material = surface.material as ShaderMaterial;
   material.transparent = true;
   material.depthWrite = false;
+  surface.name = 'velora-water';
   surface.renderOrder = -2;
   surface.userData.waterEffect = true;
   return surface;

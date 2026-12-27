@@ -8,18 +8,16 @@ import {
   type MeshPhysicalMaterial,
   type PerspectiveCamera,
 } from 'three';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { drive } from './bridge';
 import { FINAL_WATER_DURATION, INTRO_RUNOFF_DURATION, SCENES } from '@/config';
 
-gsap.registerPlugin(ScrollTrigger);
 const { lerp, clamp } = MathUtils;
 
 export interface DriveRefs {
+  compiled: MutableRefObject<boolean>;
   bottle: RefObject<Group>;
   liquid: RefObject<MeshPhysicalMaterial>;
   warmth: MutableRefObject<number>;
-  lens: RefObject<HTMLDivElement>;
 }
 
 function fitHero(group: Group, camera: PerspectiveCamera, compact: boolean) {
@@ -67,13 +65,14 @@ function fitHero(group: Group, camera: PerspectiveCamera, compact: boolean) {
   return far;
 }
 
-export function useScrollDrive({ bottle, liquid, warmth, lens }: DriveRefs) {
+export function useScrollDrive({ compiled, bottle, liquid, warmth }: DriveRefs) {
   const { invalidate, camera, size } = useThree();
   const scratch = useMemo(
     () => ({
       introImpactAge: -1,
       previousBeadAge: -1,
-      introImpactArmed: false,
+      // A fast scroll during the first frame can already reach the waterline.
+      introImpactArmed: true,
       impactStart: -1,
       target: 0,
       current: 0,
@@ -83,37 +82,26 @@ export function useScrollDrive({ bottle, liquid, warmth, lens }: DriveRefs) {
       width: 0,
       height: 0,
       previousWarmth: -1,
+      lensVisible: false,
     }),
     [],
   );
 
   useLayoutEffect(() => {
-    const sections = SCENES.map(({ id }) => document.getElementById(id));
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let stops: number[] = [];
-    const update = () => {
-      const scroll = Math.max(window.scrollY, 0);
-      const next = stops.findIndex((stop) => stop > scroll);
-      const i = next < 0 ? stops.length - 1 : Math.max(0, next - 1);
-      const span = stops[i + 1] - stops[i];
-      scratch.reduced = motion.matches;
-      scratch.target = span > 0 ? i + clamp((scroll - stops[i]) / span, 0, 1) : Math.max(0, i);
+    drive.refresh = () => {
+      scratch.target = drive.progress;
+      scratch.reduced = drive.reduced;
       invalidate();
     };
-    const refresh = () => {
-      stops = sections.map((section) => (section?.getBoundingClientRect().top ?? 0) + window.scrollY);
-      update();
-    };
-    const trigger = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: update, onRefresh: refresh });
-    refresh();
-    motion.addEventListener('change', update);
+    drive.refresh();
     return () => {
-      trigger.kill();
-      motion.removeEventListener('change', update);
+      drive.refresh = () => {};
     };
   }, [invalidate, scratch]);
 
   useFrame(({ clock }, delta) => {
+    // Keep the splash clock at zero until WebGL can actually display it.
+    if (!compiled.current) return;
     const group = bottle.current;
     if (!group) return;
     const cam = camera as PerspectiveCamera;
@@ -230,34 +218,16 @@ export function useScrollDrive({ bottle, liquid, warmth, lens }: DriveRefs) {
     group.userData.poolPitch = pitch;
     group.userData.waterDepth = finale ? 0.39 + 1.27 * Math.cos((fall * Math.PI) / 2) : 1.55 + lift;
 
-    if (lens.current) {
-      const visible = !finale && introWaterOpacity > 0 && age >= 0.06 && age < 2.85;
-      lens.current.hidden = !visible;
-      if (visible)
-        Array.from(lens.current.children).forEach((drop, index) => {
-          const node = drop as HTMLElement;
-          const t = age - 0.06 - (index % 5) * 0.035;
-          const slide = Math.max(0, t - 0.24);
-          const speed = 0.52 + (index % 4) * 0.18;
-          const opacity = MathUtils.smoothstep(t, 0, 0.14) * (1 - MathUtils.smoothstep(t, 1.18, 2.61));
-          node.style.opacity = String(opacity * 0.84 * introWaterOpacity);
-          node.style.transform =
-            'translate3d(' +
-            Math.sin(slide * 2 + index) * 6 * slide +
-            'px,' +
-            slide * slide * speed * 13 +
-            'vh,0) scaleY(' +
-            (1 + slide * 0.39) +
-            ')';
-        });
+    const showLens = !finale && introWaterOpacity > 0 && age >= 0.06 && age < 2.85;
+    if (showLens || scratch.lensVisible) {
+      drive.emit({ age: showLens ? age : -1, opacity: introWaterOpacity });
+      scratch.lensVisible = showLens;
     }
     warmth.current = lerp(a.warmth, b.warmth, t);
     const glow = lerp(a.glow, b.glow, t);
     if (liquid.current) liquid.current.emissiveIntensity = glow;
     if (scratch.previousWarmth !== warmth.current) {
-      document
-        .querySelector<HTMLElement>('.studio-warmth')
-        ?.style.setProperty('opacity', String(warmth.current));
+      drive.emit({ warmth: warmth.current });
       scratch.previousWarmth = warmth.current;
     }
   }, -1);

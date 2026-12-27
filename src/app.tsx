@@ -1,4 +1,4 @@
-import { Component, type ReactNode, lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { Component, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { useSpraySound } from '@/hooks/use-spray-sound';
 import { HeroTitle } from '@/components/hero-title';
 import {
@@ -11,7 +11,7 @@ import {
   Footer,
 } from '@/sections/scenes';
 
-const ExperienceCanvas = lazy(() => import('@/three/experience-canvas'));
+import ExperienceCanvas from '@/three/experience-canvas';
 
 class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -26,28 +26,13 @@ class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => vo
   }
 }
 
-function detectWebGL() {
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    if (!gl) return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export default function App() {
-  const [webgl, setWebgl] = useState<boolean | null>(null);
+  const [webgl, setWebgl] = useState(() => typeof WebGL2RenderingContext !== 'undefined');
   const [sprayReady, setSprayReady] = useState(false);
   const [spraying, setSpraying] = useState(false);
   const [request, setRequest] = useState(0);
   const playSound = useSpraySound();
   const onFinished = useCallback(() => setSpraying(false), []);
-
-  useEffect(() => {
-    setWebgl(detectWebGL());
-  }, []);
 
   const disableWebGL = useCallback(() => setWebgl(false), []);
   useEffect(() => {
@@ -83,9 +68,7 @@ export default function App() {
       <HeroTitle />
       {webgl && (
         <SceneBoundary onFailure={disableWebGL}>
-          <Suspense fallback={null}>
-            <ExperienceCanvas request={request} onReady={setSprayReady} onFinished={onFinished} />
-          </Suspense>
+          <ExperienceCanvas request={request} onReady={setSprayReady} onFinished={onFinished} />
         </SceneBoundary>
       )}
       <Nav />

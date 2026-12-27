@@ -1,3 +1,4 @@
+import { drive } from './bridge';
 import { useEffect, useMemo, useRef, type RefObject } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import {
@@ -148,7 +149,7 @@ export function AtomizerMist({
   useFrame(() => {
     if (!cap.current || !pump.current || !points.current || !started.current) return;
     const time = (performance.now() - started.current) / 1000;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = drive.reduced;
     const open = smooth(0.02, 0.29, time) * (1 - smooth(1.34, 1.82, time));
     const lift = smooth(0.0, 0.19, time) * (1 - smooth(1.59, 1.89, time));
     const press = smooth(0.27, SPRAY_START, time) * (1 - smooth(0.53, 0.68, time));
