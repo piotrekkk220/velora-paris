@@ -4,7 +4,9 @@ A scroll-driven fragrance presentation with a 3D bottle and an interactive atomi
 
 ## Live demo
 
-[Open in LocalWP](http://velora-paris.local/) · Requires the matching local site. The screenshots below work directly on GitHub.
+[Open the public demo](https://zevoristudio.pl/realizacje/velora-paris/) · [Screenshots](#screenshots)
+
+Scroll through the scenes and use the spray control.
 
 ## Technologies
 
@@ -32,8 +34,14 @@ The [PHP template](template-parts/home/experience.php) renders the fragrance not
 
 ## Performance
 
-- [ ] Lighthouse — add a dated screenshot with the URL and device profile.
-- [ ] PageSpeed Insights — add the measurement date, public URL and mobile and desktop screenshots.
+Lighthouse 13.9.1 · 27 December 2026 · [Public demo](https://zevoristudio.pl/realizacje/velora-paris/)
+
+| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | PageSpeed performance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 50 | 100 | 100 | 63 | 4.2 s | 0.081 | [47/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-velora-paris/xvvwmslph26vvm6cl1vpbb?form_factor=mobile) |
+| Desktop | 60 | 100 | 100 | 63 | 1.0 s | 0.071 | [47/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-velora-paris/xvvwmslph26vvm6cl1vpbb?form_factor=desktop) |
+
+The last column links to separate Google PageSpeed Insights lab runs. All other columns come from one Lighthouse CLI run per device profile. The demo uses `noindex`, which affects the SEO score. These measurements describe the demo homepage and can vary between runs.
 
 ## Installation
 
