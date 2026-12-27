@@ -4,7 +4,7 @@ A scroll-driven fragrance presentation with a 3D bottle and an interactive atomi
 
 ## Live demo
 
-[Open the public demo](https://zevoristudio.pl/realizacje/velora-paris/) · [Screenshots](#screenshots)
+[Open the public demo](https://velora-paris.zevoristudio.pl/) · [Screenshots](#screenshots)
 
 Scroll through the scenes and use the spray control.
 
@@ -34,14 +34,23 @@ The [PHP template](template-parts/home/experience.php) renders the fragrance not
 
 ## Performance
 
-Lighthouse 13.9.1 · 27 December 2026 · [Public demo](https://zevoristudio.pl/realizacje/velora-paris/)
+[Demo homepage](https://velora-paris.zevoristudio.pl/) · 27 December 2026
 
-| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | PageSpeed performance |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 50 | 100 | 100 | 63 | 4.2 s | 0.081 | [47/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-velora-paris/xvvwmslph26vvm6cl1vpbb?form_factor=mobile) |
-| Desktop | 60 | 100 | 100 | 63 | 1.0 s | 0.071 | [47/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-velora-paris/xvvwmslph26vvm6cl1vpbb?form_factor=desktop) |
+### Google PageSpeed Insights
 
-The last column links to separate Google PageSpeed Insights lab runs. All other columns come from one Lighthouse CLI run per device profile. The demo uses `noindex`, which affects the SEO score. These measurements describe the demo homepage and can vary between runs.
+| Report | Performance | Accessibility | Best practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| [Mobile](https://pagespeed.web.dev/analysis/https-velora-paris-zevoristudio-pl/q7atodla2p9qqm330zfaog?form_factor=mobile) | 100 | 100 | 100 | 100 |
+| [Desktop](https://pagespeed.web.dev/analysis/https-velora-paris-zevoristudio-pl/q7atodla2p9qqm330zfaog?form_factor=desktop) | 100 | 100 | 100 | 100 |
+
+### Lighthouse CLI 13.9.1
+
+| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 73 | 100 | 100 | 100 | 0.9 s | 0 |
+| Desktop | 80 | 100 | 100 | 100 | 0.3 s | 0 |
+
+Each tool measured the public homepage separately, one site at a time. These lab scores can vary with the test environment and network conditions.
 
 ## Installation
 
