@@ -175,7 +175,7 @@ export function Footer() {
         Vélora <span>Paris</span>
       </a>
       <p className="eyebrow">
-        Design and development by <a href="https://zevoristudio.pl/">Zevori Studio</a>
+        Design and development by <a href="https://github.com/piotrekkk220">Piotr Okonek</a>
       </p>
     </footer>
   );
