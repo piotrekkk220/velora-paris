@@ -2,6 +2,16 @@
 
 A scroll-driven fragrance presentation with a 3D bottle and an interactive atomizer.
 
+## Recognition · Essence No. 01
+
+**[Orpetron · Free Winner · 8.2/10 ↗](https://orpetron.com/sites/velora-paris-essence-no-01/)**　·　**[WD Awards · Nominee 2026 ↗](https://www.wdawards.com/web/vlora-paris-essence-no-01)**
+
+| Orpetron usability | Design | Development |
+| --- | --- | --- |
+| 8.1 | 8.3 | 8.3 |
+
+[View the WD Awards nomination certificate (PDF)](docs/wd-nominee.pdf)
+
 ## Live demo
 
 [Open the public demo](https://velora-paris.zevoristudio.pl/) · [Screenshots](#screenshots)
