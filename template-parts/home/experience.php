@@ -7,6 +7,6 @@
         <p>Essence No. 01 opens with bergamot. Amber forms the heart of the fragrance, with sandalwood at its base.</p>
         <h2>The Shape of Glass</h2>
         <p>The bottle pairs a heavy glass base and rounded edges with a fluted gold cap.</p>
-        <p>A fragrance concept by <a href="https://zevoristudio.pl/">Zevori Studio</a>.</p>
+        <p>A fragrance concept by <a href="https://github.com/piotrekkk220">Piotr Okonek</a>.</p>
     </main></noscript>
 </div>
